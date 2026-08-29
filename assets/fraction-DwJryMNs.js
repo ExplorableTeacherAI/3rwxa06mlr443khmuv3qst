@@ -1,0 +1,1 @@
+const $=(t,s)=>s===0?Math.abs(t):$(s,t%s),a=(t,s)=>{if(s===0)return"undefined";const c=t*s<0?"-":"",n=Math.abs(t),r=Math.abs(s),e=$(n,r)||1,o=n/e,i=r/e;return o===0?"0":i===1?`${c}${o}`:`${c}${o}/${i}`},d=t=>t<0?`(${t})`:`${t}`;export{d as b,a as f};
