@@ -3,7 +3,7 @@ import { Block } from "@/components/templates";
 import { StackLayout } from "@/components/layouts";
 import { EditableH3, EditableParagraph } from "@/components/atoms";
 import { FormulaBlock } from "@/components/molecules";
-import { MidpointCompareExplorer } from "./visuals/MidpointCompareExplorer";
+import { MidpointGuessExplorer } from "./visuals/MidpointGuessExplorer";
 import { CoordinatePracticeQuestion } from "./practice/CoordinatePracticeQuestion";
 
 export const midpointSectionBlocks: ReactElement[] = [
@@ -19,16 +19,16 @@ export const midpointSectionBlocks: ReactElement[] = [
         <Block id="midpoint-question" padding="sm">
             <EditableParagraph id="para-midpoint-question" blockId="midpoint-question">
                 The midpoint is the spot exactly halfway between two points — where the
-                two players would meet if both walked towards each other. Subtracting
-                the coordinates is tempting, so the map below marks both answers at
-                once: the averaging one in green and the subtracting one in orange.
+                two players would meet if both walked towards each other. Slide the
+                amber marker below to where you think that meeting spot is, then check
+                how close your eye was.
             </EditableParagraph>
         </Block>
     </StackLayout>,
 
     <StackLayout key="layout-midpoint-visual" maxWidth="xl">
         <Block id="midpoint-visual" padding="sm" hasVisualization>
-            <MidpointCompareExplorer />
+            <MidpointGuessExplorer />
         </Block>
     </StackLayout>,
 
@@ -41,10 +41,9 @@ export const midpointSectionBlocks: ReactElement[] = [
     <StackLayout key="layout-midpoint-explanation" maxWidth="xl">
         <Block id="midpoint-explanation" padding="sm">
             <EditableParagraph id="para-midpoint-explanation" blockId="midpoint-explanation">
-                Averaging keeps the green marker glued to the line between A and B,
-                while the orange one drifts away wherever you drag the ends. That is
-                the difference between a place and a gap. Add the two x-values and
-                halve, then do the same for y.
+                Add the two x-values and halve, then do the same for y — that is the
+                working the check reveals. Subtracting the coordinates instead measures
+                the gap between A and B, which is a distance, not a place on the map.
             </EditableParagraph>
         </Block>
     </StackLayout>,
@@ -67,13 +66,13 @@ export const midpointSectionBlocks: ReactElement[] = [
                         x: 6,
                         y: 8,
                         message:
-                            "You have subtracted the coordinates, which gives the gap between them, not a meeting place. Drag A to (1, 2) and B to (7, 10) above and compare the green and orange markers.",
+                            "You have subtracted the coordinates, which gives the gap between them, not a meeting place. Drag A to (1, 2) and B to (7, 10) above, check a guess, and read the orange note under the working.",
                     },
                     {
                         x: 8,
                         y: 12,
                         message:
-                            "That is the total of the coordinates — the halving step is still missing. Check the green working panel above to see both steps.",
+                            "That is the total of the coordinates — the halving step is still missing. Press check above and read the two working lines.",
                     },
                 ]}
             />
@@ -98,13 +97,13 @@ export const midpointSectionBlocks: ReactElement[] = [
                         x: 3,
                         y: 3,
                         message:
-                            "That is the step from the end to the centre, not the far end itself. Drag A to (2, 1) above and move B until the green marker sits on (5, 4).",
+                            "That is the step from the end to the centre, not the far end itself. Drag A to (2, 1) above and move B until the checked midpoint lands on (5, 4).",
                     },
                     {
                         x: 3.5,
                         y: 2.5,
                         message:
-                            "You have averaged the two points you were given, but here one of them is already the midpoint. Try the drag test above instead: fix A at (2, 1) and hunt for the B that puts green on (5, 4).",
+                            "You have averaged the two points you were given, but here one of them is already the midpoint. Try it on the map above: fix A at (2, 1) and hunt for the B whose midpoint checks out as (5, 4).",
                     },
                 ]}
             />

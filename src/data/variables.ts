@@ -184,6 +184,16 @@ export const variableDefinitions: Record<string, VariableDefinition> = {
         step: 1,
         color: '#db2777',
     },
+    midpointGuessFraction: {
+        defaultValue: 0.25,
+        type: 'number',
+        label: 'Guess position along the line',
+        description: 'How far along the line from end A the student has slid their guess marker (0 = A, 1 = B)',
+        min: 0,
+        max: 1,
+        step: 0.05,
+        color: '#f59e0b',
+    },
     midpointPointBy: {
         defaultValue: 7,
         type: 'number',
