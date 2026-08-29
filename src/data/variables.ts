@@ -74,6 +74,50 @@ export interface VariableDefinition {
  */
 export const variableDefinitions: Record<string, VariableDefinition> = {
     // ─────────────────────────────────────────
+    // Part 2 — Gradient of a straight line
+    // ─────────────────────────────────────────
+    linePointAx: {
+        defaultValue: -4,
+        type: 'number',
+        label: 'Point A x-coordinate',
+        description: 'x-coordinate of the first point on the gradient grid',
+        min: -6,
+        max: 6,
+        step: 1,
+        color: '#2563eb',
+    },
+    linePointAy: {
+        defaultValue: 3,
+        type: 'number',
+        label: 'Point A y-coordinate',
+        description: 'y-coordinate of the first point on the gradient grid',
+        min: -6,
+        max: 6,
+        step: 1,
+        color: '#2563eb',
+    },
+    linePointBx: {
+        defaultValue: 2,
+        type: 'number',
+        label: 'Point B x-coordinate',
+        description: 'x-coordinate of the second point on the gradient grid',
+        min: -6,
+        max: 6,
+        step: 1,
+        color: '#db2777',
+    },
+    linePointBy: {
+        defaultValue: -3,
+        type: 'number',
+        label: 'Point B y-coordinate',
+        description: 'y-coordinate of the second point on the gradient grid',
+        min: -6,
+        max: 6,
+        step: 1,
+        color: '#db2777',
+    },
+
+    // ─────────────────────────────────────────
     // Part 1 — Midpoint of two points
     // ─────────────────────────────────────────
     midpointPointAx: {
