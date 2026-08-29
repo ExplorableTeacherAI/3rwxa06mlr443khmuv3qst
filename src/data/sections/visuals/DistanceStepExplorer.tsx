@@ -145,7 +145,7 @@ export const DistanceStepExplorer = () => {
             </div>
 
             <div className="lg:w-[42%]">
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-lg shadow-slate-200/70">
                     <div className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
                         Working, one line at a time
                     </div>
@@ -155,8 +155,8 @@ export const DistanceStepExplorer = () => {
                                 key={line.text}
                                 className={`rounded-lg px-3 py-2 font-mono text-sm ${
                                     index < step
-                                        ? "bg-white text-slate-800"
-                                        : "bg-white/40 text-slate-300"
+                                        ? "bg-slate-50 text-slate-800"
+                                        : "bg-slate-50/60 text-slate-300"
                                 }`}
                             >
                                 {index < step ? line.text : "• • •"}
@@ -172,8 +172,10 @@ export const DistanceStepExplorer = () => {
                             </div>
                         ))}
                     </div>
-                    <div className="mt-4 flex items-center gap-2">
+                    <div className="mt-5 flex flex-wrap items-center gap-3">
                         <Button
+                            size="lg"
+                            className="rounded-full px-8 py-6 text-base font-semibold shadow-md"
                             onClick={() =>
                                 setStep((current) => Math.min(current + 1, workingLines.length))
                             }
@@ -181,7 +183,12 @@ export const DistanceStepExplorer = () => {
                         >
                             {step === 0 ? "Start working" : "Next step"}
                         </Button>
-                        <Button variant="outline" onClick={() => setStep(0)}>
+                        <Button
+                            variant="outline"
+                            size="lg"
+                            className="rounded-full px-6 py-6 text-base"
+                            onClick={() => setStep(0)}
+                        >
                             Reset
                         </Button>
                     </div>
