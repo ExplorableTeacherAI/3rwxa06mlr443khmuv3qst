@@ -3,7 +3,7 @@ import { Block } from "@/components/templates";
 import { StackLayout } from "@/components/layouts";
 import { EditableH2, EditableH3, EditableParagraph, InlineFormula } from "@/components/atoms";
 import { FormulaBlock } from "@/components/molecules";
-import { CircleEquationExplorer } from "./visuals/CircleEquationExplorer";
+import { CircleTestPointExplorer } from "./visuals/CircleTestPointExplorer";
 import { NumericPracticeQuestion } from "./practice/NumericPracticeQuestion";
 import { CoordinatePracticeQuestion } from "./practice/CoordinatePracticeQuestion";
 
@@ -29,15 +29,16 @@ export const circlesSectionBlocks: ReactElement[] = [
             <EditableParagraph id="para-circles-question" blockId="circles-question">
                 A radar tower reaches every point within a fixed range of itself, and
                 the edge of that range is a circle. So a circle is the distance idea
-                again, with the distance locked to one value. Drag the centre and the
-                radius handle below and watch the equation rewrite itself.
+                again, with the distance locked to one value. Drag the orange test
+                point below and watch the equation decide whether it is inside, on, or
+                outside the zone.
             </EditableParagraph>
         </Block>
     </StackLayout>,
 
     <StackLayout key="layout-circles-visual" maxWidth="xl">
         <Block id="circles-visual" padding="sm" hasVisualization>
-            <CircleEquationExplorer />
+            <CircleTestPointExplorer />
         </Block>
     </StackLayout>,
 
@@ -51,10 +52,10 @@ export const circlesSectionBlocks: ReactElement[] = [
         <Block id="circles-explanation" padding="sm">
             <EditableParagraph id="para-circles-explanation" blockId="circles-explanation">
                 Here <InlineFormula latex="(a, b)" /> is the centre and{" "}
-                <InlineFormula latex="r" /> is the radius. Two things to watch above:
-                the centre's signs flip inside the brackets, and the highlighted number
-                on the right is <InlineFormula latex="r^2" />, never{" "}
-                <InlineFormula latex="r" />.
+                <InlineFormula latex="r" /> is the radius. A point sits on the circle
+                only when the two sides match exactly. Two things to watch above: the
+                centre's signs flip inside the brackets, and the highlighted number is{" "}
+                <InlineFormula latex="r^2" />, never <InlineFormula latex="r" />.
             </EditableParagraph>
         </Block>
     </StackLayout>,
@@ -75,7 +76,7 @@ export const circlesSectionBlocks: ReactElement[] = [
                     {
                         value: 49,
                         message:
-                            "49 is r², not r — the square root step is still missing. Set the radius handle above to 5 and check that the equation shows 25, not 5.",
+                            "49 is r², not r — the square root step is still missing. Set the pink handle above to a radius of 5 and check that the equation shows 25, not 5.",
                     },
                     {
                         value: 24.5,
@@ -105,13 +106,13 @@ export const circlesSectionBlocks: ReactElement[] = [
                         x: 4,
                         y: -1,
                         message:
-                            "Both signs are the wrong way round. Drag the centre above to (−4, 1) and read the brackets the equation produces.",
+                            "Both signs are the wrong way round. Drag the purple centre above to (−4, 1) and read the brackets the equation produces.",
                     },
                     {
                         x: 4,
                         y: 1,
                         message:
-                            "The y is right, but a plus inside the bracket means a negative coordinate. Try moving the centre above to a negative x and watch the bracket flip.",
+                            "The y is right, but a plus inside the bracket means a negative coordinate. Move the purple centre above to a negative x and watch the bracket flip.",
                     },
                 ]}
             />
@@ -134,7 +135,7 @@ export const circlesSectionBlocks: ReactElement[] = [
                     {
                         value: 6,
                         message:
-                            "That is r, but the equation stores r². Set the radius handle above to 6 and read the highlighted number.",
+                            "That is r, but the equation stores r². Pull the pink handle above out to 6 and read the highlighted number.",
                     },
                     {
                         value: 12,
