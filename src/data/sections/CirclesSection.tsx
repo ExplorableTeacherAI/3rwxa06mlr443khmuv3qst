@@ -3,7 +3,9 @@ import { Block } from "@/components/templates";
 import { StackLayout } from "@/components/layouts";
 import { EditableH2, EditableH3, EditableParagraph, InlineFormula } from "@/components/atoms";
 import { FormulaBlock } from "@/components/molecules";
-import { VisualOptionCards } from "@/components/organisms";
+import { CircleEquationExplorer } from "./visuals/CircleEquationExplorer";
+import { NumericPracticeQuestion } from "./practice/NumericPracticeQuestion";
+import { CoordinatePracticeQuestion } from "./practice/CoordinatePracticeQuestion";
 
 export const circlesSectionBlocks: ReactElement[] = [
     <StackLayout key="layout-circles-part-heading" maxWidth="xl">
@@ -26,43 +28,16 @@ export const circlesSectionBlocks: ReactElement[] = [
         <Block id="circles-question" padding="sm">
             <EditableParagraph id="para-circles-question" blockId="circles-question">
                 A radar tower reaches every point within a fixed range of itself, and
-                the edge of that range is a circle. So a circle is just the distance
-                idea again, with one difference: this time the distance is locked to a
-                single value, the radius.
+                the edge of that range is a circle. So a circle is the distance idea
+                again, with the distance locked to one value. Drag the centre and the
+                radius handle below and watch the equation rewrite itself.
             </EditableParagraph>
         </Block>
     </StackLayout>,
 
     <StackLayout key="layout-circles-visual" maxWidth="xl">
-        <Block id="circles-visual" padding="sm">
-            <VisualOptionCards
-                blockId="circles-visual"
-                intro="Pick how your students will connect a circle to its equation."
-                cards={[
-                    {
-                        id: "drag-centre-and-radius",
-                        title: "A circle whose centre and radius students drag, with its equation updating alongside",
-                        looks: "A circle drawn on a grid with a marked centre and a radius arrow, and the equation written next to it with the centre coordinates and the radius squared highlighted.",
-                        manipulate: "Students drag the centre to a new spot and pull the radius arrow longer or shorter.",
-                        reveals: "The two numbers inside the brackets are the centre, and the number on the right is the radius multiplied by itself.",
-                        recommended: true,
-                    },
-                    {
-                        id: "inside-on-or-outside",
-                        title: "A test point students move to see whether it is inside, on, or outside the circle",
-                        looks: "A fixed circle on a grid with a movable test point, plus a readout comparing the value worked out from the point with the radius squared.",
-                        manipulate: "Students drag the test point around the grid and watch the two values compared.",
-                        reveals: "A point lies on the circle exactly when the two values match, which is what the equation is really saying.",
-                    },
-                    {
-                        id: "radius-triangle-sweep",
-                        title: "The right-angled triangle from the centre, swept all the way round the circle",
-                        looks: "A circle with a point on its edge joined to the centre, and the horizontal and vertical gaps drawn as a right-angled triangle.",
-                        manipulate: "Students drag the edge point around the circle and watch the two gaps change while the long side stays put.",
-                        reveals: "The distance from the centre never changes, so the circle equation is the distance formula with the answer fixed.",
-                    },
-                ]}
-            />
+        <Block id="circles-visual" padding="sm" hasVisualization>
+            <CircleEquationExplorer />
         </Block>
     </StackLayout>,
 
@@ -76,10 +51,98 @@ export const circlesSectionBlocks: ReactElement[] = [
         <Block id="circles-explanation" padding="sm">
             <EditableParagraph id="para-circles-explanation" blockId="circles-explanation">
                 Here <InlineFormula latex="(a, b)" /> is the centre and{" "}
-                <InlineFormula latex="r" /> is the radius. Watch the right-hand side: it
-                holds <InlineFormula latex="r^2" />, not <InlineFormula latex="r" />, so
-                an equation ending in 25 describes a circle of radius 5.
+                <InlineFormula latex="r" /> is the radius. Two things to watch above:
+                the centre's signs flip inside the brackets, and the highlighted number
+                on the right is <InlineFormula latex="r^2" />, never{" "}
+                <InlineFormula latex="r" />.
             </EditableParagraph>
+        </Block>
+    </StackLayout>,
+
+    <StackLayout key="layout-circles-practice-radius" maxWidth="xl">
+        <Block id="circles-practice-radius" padding="sm">
+            <NumericPracticeQuestion
+                label="Practice 1"
+                prompt="A radar zone is described by (x − 3)² + (y + 2)² = 49. How far does the radar reach?"
+                answer={7}
+                correctMessage="Correct. The 49 is r², and √49 = 7, so the radar reaches 7 units."
+                hints={[
+                    "The number on the right of the equals sign is the radius multiplied by itself.",
+                    "Which number times itself gives 49?",
+                    "√49 = 7, so the radius is 7 units.",
+                ]}
+                traps={[
+                    {
+                        value: 49,
+                        message:
+                            "49 is r², not r — the square root step is still missing. Set the radius handle above to 5 and check that the equation shows 25, not 5.",
+                    },
+                    {
+                        value: 24.5,
+                        message:
+                            "Halving does not undo squaring. Drag the radius handle above and compare the value of r with the highlighted number.",
+                    },
+                ]}
+            />
+        </Block>
+    </StackLayout>,
+
+    <StackLayout key="layout-circles-practice-centre" maxWidth="xl">
+        <Block id="circles-practice-centre" padding="sm">
+            <CoordinatePracticeQuestion
+                label="Practice 2"
+                prompt="Where is the centre of the circle (x + 4)² + (y − 1)² = 20?"
+                answerX={-4}
+                answerY={1}
+                correctMessage="Correct. (x + 4)² means x − (−4), so the centre is (−4, 1)."
+                hints={[
+                    "The equation always subtracts the centre coordinates, so a plus sign hides a negative.",
+                    "(x + 4)² is really (x − (−4))². Do the same reading for the y bracket.",
+                    "The centre is (−4, 1).",
+                ]}
+                traps={[
+                    {
+                        x: 4,
+                        y: -1,
+                        message:
+                            "Both signs are the wrong way round. Drag the centre above to (−4, 1) and read the brackets the equation produces.",
+                    },
+                    {
+                        x: 4,
+                        y: 1,
+                        message:
+                            "The y is right, but a plus inside the bracket means a negative coordinate. Try moving the centre above to a negative x and watch the bracket flip.",
+                    },
+                ]}
+            />
+        </Block>
+    </StackLayout>,
+
+    <StackLayout key="layout-circles-practice-write-equation" maxWidth="xl">
+        <Block id="circles-practice-write-equation" padding="sm">
+            <NumericPracticeQuestion
+                label="Practice 3"
+                prompt="A second tower stands at (−1, 4) and reaches 6 units. In its equation (x + 1)² + (y − 4)² = ?, what number belongs on the right?"
+                answer={36}
+                correctMessage="Correct. The right-hand side is r² = 6 × 6 = 36."
+                hints={[
+                    "The right-hand side is never the radius itself.",
+                    "Square the reach: 6 × 6.",
+                    "The equation ends in 36.",
+                ]}
+                traps={[
+                    {
+                        value: 6,
+                        message:
+                            "That is r, but the equation stores r². Set the radius handle above to 6 and read the highlighted number.",
+                    },
+                    {
+                        value: 12,
+                        message:
+                            "You have doubled instead of squared. Compare a few radius settings above with the highlighted number they produce.",
+                    },
+                ]}
+            />
         </Block>
     </StackLayout>,
 ];

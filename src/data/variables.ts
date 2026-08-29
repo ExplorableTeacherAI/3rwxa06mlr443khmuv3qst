@@ -74,6 +74,40 @@ export interface VariableDefinition {
  */
 export const variableDefinitions: Record<string, VariableDefinition> = {
     // ─────────────────────────────────────────
+    // Part 3 — Circle on the grid
+    // ─────────────────────────────────────────
+    circleCentreX: {
+        defaultValue: 1,
+        type: 'number',
+        label: 'Circle centre x-coordinate',
+        description: 'x-coordinate of the circle centre',
+        min: -5,
+        max: 5,
+        step: 1,
+        color: '#7c3aed',
+    },
+    circleCentreY: {
+        defaultValue: -1,
+        type: 'number',
+        label: 'Circle centre y-coordinate',
+        description: 'y-coordinate of the circle centre',
+        min: -5,
+        max: 5,
+        step: 1,
+        color: '#7c3aed',
+    },
+    circleRadius: {
+        defaultValue: 3,
+        type: 'number',
+        label: 'Circle radius',
+        description: 'Radius of the circle in grid units',
+        min: 1,
+        max: 6,
+        step: 1,
+        color: '#db2777',
+    },
+
+    // ─────────────────────────────────────────
     // Part 2 — Gradient of a straight line
     // ─────────────────────────────────────────
     linePointAx: {
