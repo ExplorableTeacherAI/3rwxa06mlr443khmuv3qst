@@ -74,6 +74,50 @@ export interface VariableDefinition {
  */
 export const variableDefinitions: Record<string, VariableDefinition> = {
     // ─────────────────────────────────────────
+    // Part 1 — Midpoint of two points
+    // ─────────────────────────────────────────
+    midpointPointAx: {
+        defaultValue: 2,
+        type: 'number',
+        label: 'End A x-coordinate',
+        description: 'x-coordinate of the first end point on the midpoint map',
+        min: 0,
+        max: 10,
+        step: 1,
+        color: '#2563eb',
+    },
+    midpointPointAy: {
+        defaultValue: 1,
+        type: 'number',
+        label: 'End A y-coordinate',
+        description: 'y-coordinate of the first end point on the midpoint map',
+        min: 0,
+        max: 10,
+        step: 1,
+        color: '#2563eb',
+    },
+    midpointPointBx: {
+        defaultValue: 6,
+        type: 'number',
+        label: 'End B x-coordinate',
+        description: 'x-coordinate of the second end point on the midpoint map',
+        min: 0,
+        max: 10,
+        step: 1,
+        color: '#db2777',
+    },
+    midpointPointBy: {
+        defaultValue: 7,
+        type: 'number',
+        label: 'End B y-coordinate',
+        description: 'y-coordinate of the second end point on the midpoint map',
+        min: 0,
+        max: 10,
+        step: 1,
+        color: '#db2777',
+    },
+
+    // ─────────────────────────────────────────
     // Part 1 — Distance between two points
     // ─────────────────────────────────────────
     distancePointAx: {
