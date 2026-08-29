@@ -73,6 +73,50 @@ export interface VariableDefinition {
  *    { defaultValue: { x: 5, y: 10 }, type: 'object', schema: '{ x: number, y: number }' }
  */
 export const variableDefinitions: Record<string, VariableDefinition> = {
+    // ─────────────────────────────────────────
+    // Part 1 — Distance between two points
+    // ─────────────────────────────────────────
+    distancePointAx: {
+        defaultValue: 1,
+        type: 'number',
+        label: 'Player A x-coordinate',
+        description: 'x-coordinate of the first player on the map grid',
+        min: 0,
+        max: 8,
+        step: 1,
+        color: '#2563eb',
+    },
+    distancePointAy: {
+        defaultValue: 2,
+        type: 'number',
+        label: 'Player A y-coordinate',
+        description: 'y-coordinate of the first player on the map grid',
+        min: 0,
+        max: 8,
+        step: 1,
+        color: '#2563eb',
+    },
+    distancePointBx: {
+        defaultValue: 5,
+        type: 'number',
+        label: 'Player B x-coordinate',
+        description: 'x-coordinate of the second player on the map grid',
+        min: 0,
+        max: 8,
+        step: 1,
+        color: '#db2777',
+    },
+    distancePointBy: {
+        defaultValue: 5,
+        type: 'number',
+        label: 'Player B y-coordinate',
+        description: 'y-coordinate of the second player on the map grid',
+        min: 0,
+        max: 8,
+        step: 1,
+        color: '#db2777',
+    },
+
     // ========================================
     // ADD YOUR VARIABLES HERE
     // ========================================
